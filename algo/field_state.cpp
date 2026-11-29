@@ -402,6 +402,37 @@ namespace Gomoku { namespace State5
 		return ret;
 	}
 
+	points_t field5_t::get_possible_moves(const field_t& field, bool full_field)
+	{
+		if(!full_field)
+			return set_to_point(empty_points);
+
+		constexpr int field_radius = 7;
+		constexpr int field_size = field_radius*2+1;
+		
+		points_t ret;
+		ret.reserve(field_size*field_size);
+		point p;
+
+		for(p.x = -field_radius; p.x <= field_radius; p.x++)
+		for(p.y = -field_radius; p.y <= field_radius; p.y++)
+		{
+			if(field.at(p) == st_empty)
+				ret.push_back(p);
+		}
+
+		for (const auto& v : empty_points)
+		{
+			if (v.x < -field_radius || v.x > field_radius ||
+				v.y < -field_radius || v.y > field_radius)
+			{
+				ret.push_back(v);
+			}
+		}
+
+		return ret;
+	}
+
 	bool max_step_pr::operator()(const score_t& sa, const score_t& sb) const
 	{
 		Score move_a = sa.cnt(move_color);

@@ -143,6 +143,7 @@ namespace Gomoku { namespace State5
 		inline const lines_count_t& get_field_nolik() const {return field_nolik;}
 		inline hash_t get_hash() const {return hash;}
 		inline hash_t get_hash_crc() const {return hash_crc;}
+		points_t get_possible_moves(const field_t& field, bool full_field);
 
 		void iterate_involved_lines(const point& pt, const line_visitor& visitor);
 		

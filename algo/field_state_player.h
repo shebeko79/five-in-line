@@ -9,6 +9,7 @@ namespace Gomoku { namespace State5
 
 	extern unsigned common_deep;
 	extern unsigned gl_threat_deep;
+	extern bool full_field_mode;
 	
 	constexpr size_t thread_deep_max_nodes = 60000000;
 

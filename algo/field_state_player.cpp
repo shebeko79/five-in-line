@@ -9,6 +9,7 @@ namespace Gomoku { namespace State5
 
 unsigned common_deep = 2;
 unsigned gl_threat_deep = 12;
+bool full_field_mode = false;
 
 field_state_player_t::field_state_player_t()
 {
@@ -138,7 +139,7 @@ node_t field_state_player_t::solve()
 			break;
 	}
 
-	lg<<"empty_count="<<field5.get_empty_points().size();
+	lg<<"empty_count="<<field5.get_possible_moves(field, full_field_mode && root.move_color == st_nolik).size();
 	lg<<"total_time="<<total_perf;
 	lg<<"";
 
@@ -164,7 +165,7 @@ node_t::node_t(field_state_player_t& _player, const step_t& st, unsigned _deep, 
 
 void node_t::process()
 {
-	points_t pts = set_to_point(player.field5.get_empty_points());
+	points_t pts = player.field5.get_possible_moves(player.field, full_field_mode && move_color == st_nolik);
 	process(pts);
 }
 
