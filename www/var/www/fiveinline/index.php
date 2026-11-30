@@ -9,6 +9,7 @@
 <h1>Five-in-line ("Five-in-a-Row", "Free style Gomoku") solving project</h1>
 <p>Project sources on <a href="https://github.com/shebeko79/five-in-line">https://github.com/shebeko79/five-in-line</a></p>
 <p><a href="solved/">Solved tree</a></p>
+<p><a href="full15/">Check all 15X15 field in addition to solved tree</a></p>
 <p><a href="solution/">Working tree</a></p>
 </body>
 </html>

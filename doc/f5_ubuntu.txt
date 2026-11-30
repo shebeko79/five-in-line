@@ -20,7 +20,7 @@ pip install joblib && pip install requests
 
 
 Boost
-apt-get install libboost-all-dev
+apt-get install --yes libboost-all-dev
 
 
 git clone https://github.com/shebeko79/five-in-line.git
@@ -66,7 +66,24 @@ python solver_web.py
 python solver_web.py >spawn_out.log 2>spawn_err.log
 
 ##############################
+#resolve
+wget -q http://93.127.143.124/f5_complete.zip
+unzip f5_complete.zip
+
+nano resolve.py
+db_path
+solver
+db
+
+export full_field=1
+python resolve.py f5_complete.txt
+
+
+##############################
 #misc
 
 tar -pczf solver.tar.gz solver
 zip -r f5.zip f5
+
+zip -r f5_complete.zip f5_complete.txt
+
