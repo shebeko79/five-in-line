@@ -18,7 +18,7 @@ def get_job():
 
     row = dump_file.readline()
     if row == '':
-        raise Exception(f'get_job(): no job anymore')
+        return row
 
     row = row.strip()
 
@@ -66,12 +66,15 @@ def wait_cycle():
     global process_count
 
     while True:
+        somebody_work = False
+
         for i in range(0, len(solvers)):
             s = solvers[i]
             if not s['pause']:
                 try:
                     s['p'].wait(0)
                 except subprocess.TimeoutExpired as e:
+                    somebody_work = True
                     continue
 
                 s['err'].close()
@@ -84,19 +87,32 @@ def wait_cycle():
             s['pause'] = True
 
             hex_key = get_job()
-            if key_exists(hex_key):
-                print(f'key={hex_key} already processing')
+            if hex_key == '':
+                print(f'no job anymore: {i=}')
+                time.sleep(10)
             else:
-                s = span_solver(hex_key, i)
+                somebody_work = True
+                if key_exists(hex_key):
+                    print(f'key={hex_key} already processing')
+                else:
+                    s = span_solver(hex_key, i)
 
             solvers[i] = s
 
+        if len(solvers) > 0 and not somebody_work:
+            break
+
         if len(solvers) < process_count:
             hex_key = get_job()
-            if key_exists(hex_key):
-                print(f'key={hex_key} already processing')
+            if hex_key == '':
+                print(f'no job anymore: {len(solvers)=}')
+                if len(solvers) == 0:
+                    break
             else:
-                solvers.append(span_solver(hex_key, len(solvers)))
+                if key_exists(hex_key):
+                    print(f'key={hex_key} already processing')
+                else:
+                    solvers.append(span_solver(hex_key, len(solvers)))
 
         time.sleep(0.1)
 

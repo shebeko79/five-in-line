@@ -11,5 +11,7 @@
 <p><a href="solved/">Solved tree</a></p>
 <p><a href="full15/">Check all 15X15 field in addition to solved tree</a></p>
 <p><a href="solution/">Working tree</a></p>
+<p><a href="gpu/">Claude GPU</a></p>
+<p><a href="gpu_vast/">Claude GPU on vast.ai</a></p>
 </body>
 </html>
