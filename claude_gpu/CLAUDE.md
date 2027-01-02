@@ -1,10 +1,10 @@
-# five_gpu
+# claude_gpu
 
 GPU proof that X wins five-in-line on an unbounded board. The file map, build commands and results are in README.md.
 
 ## Code style
 
-The rules apply to all the code of the project (`src/`, `tools/`, scripts), not to `ref/` and `build/`.
+The rules apply to all the code of the project (`src/`, `tools/`, scripts), not to `build/` and the rest of the repository.
 Readability must not cost performance: after a change in a hot path (`src/vcf.h`, `src/vct.h`, `src/gpu.cu`) measure the speed, see "Checks".
 
 1. **Headers hold declarations.** Classes stay in `.h`, functions longer than a few lines go to `.cpp`.
@@ -55,12 +55,12 @@ Naming in use: `CamelCase` types, `UPPER_CASE` constants and enum values, `camel
 
 - A change that must not alter the behaviour: compare runs with `OMP_NUM_THREADS=1 solver -cpu -la 1 -wk 0 -s -t 200 -b 32 -o out.txt <key>` before and after it.
   They are deterministic: the dump must be identical byte for byte, and so must `state`, `nodes`, `exp` in the report. Keys: `bench/all.txt`, lines 1-13 take seconds each.
-- GPU speed: `tput_pool f5_gpu_complete.txt 2000 200000 12288 128` (GTX 1660 Ti: about 31 Mn/s).
+- GPU speed: `tput_pool ../dump/f5_gpu_complete.txt 2000 200000 12288 128` (GTX 1660 Ti: about 31 Mn/s).
 - CPU speed: time of the same deterministic runs. With MSVC `window_bits` in `vcf.h` must not return a struct: that made the search twice slower.
 - Every new dump goes through `tools/verify.cpp`. It must share no code with the solver.
 
 ## Do not touch
 
-- `f5_complete.txt`, `f5_gpu_complete.txt`, `f5_gpu_vast.txt` are finished proofs, `build/open*` is saved search progress: never overwrite them in tests.
-- `ssh/` holds private keys: never commit or share it.
+- `f5_complete.txt`, `f5_gpu_complete.txt`, `f5_gpu_vast.txt` in `../dump/` are finished proofs, `build/open*` is saved search progress: never overwrite them in tests.
+- Private SSH keys stay in the `.ssh` folder of the user profile: never copy them into the repository.
 - `tools/drive.py` parses the output of `src/pns_report.cpp`: change them together.

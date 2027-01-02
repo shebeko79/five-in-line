@@ -1,4 +1,4 @@
 {
-    "cmake.sourceDirectory": "C:/src/five_gpu/ref/five-in-line",
+    "cmake.sourceDirectory": "${workspaceFolder}/..",
     "cmake.autoDetectSourceDirectory": false
 }

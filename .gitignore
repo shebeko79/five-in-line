@@ -19,3 +19,7 @@ data/
 *.log
 *.slnx
 dump
+claude_gpu/build/
+claude_gpu/tools/old/
+claude_gpu/f5_*.txt
+__pycache__/

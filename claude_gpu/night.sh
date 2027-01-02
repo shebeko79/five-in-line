@@ -9,7 +9,7 @@ O=${O:-build/open8}	# results of the solver
 T=${T:-1800}		# seconds for one run
 LOG=${LOG:-build/night.log}
 OUT=${OUT:-f5_gpu_complete.txt}
-A="-pw build/rank/all5.bin -pk 8 -l2 15000 -l3 60000 -la 32"
+A="-pw weights/all5.bin -pk 8 -l2 15000 -l3 60000 -la 32"
 
 say() {
 	echo "$(date '+%d.%m %H:%M') $*" | tee -a $LOG
